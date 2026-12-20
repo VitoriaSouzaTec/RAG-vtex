@@ -24,7 +24,7 @@ const top = await sql<{ url: string; similarity: number }[]>`
   limit 10
 `;
 
-// 2. pega os 3 documentos mais relevantes (sem repetir)
+// 2. pega os 5 documentos mais relevantes (sem repetir)
 const melhores = new Map<string, number>();
 for (const r of top) {
   if (melhores.size >= 5) break;
@@ -58,7 +58,7 @@ const { text } = await generateText({
 Responda em português usando SOMENTE o contexto abaixo. Cite as fontes como [n].
 Quando for um passo a passo, inclua todos os passos e trechos de código relevantes.
 Se a resposta estiver implícita no contexto, explique e deixe claro que é uma conclusão a partir da fonte [n].
-Só diga "Não encontrei isso na documentação." se o contexto realmente não tratar do assunto."
+Só diga "Não encontrei isso na documentação." se o contexto realmente não tratar do assunto.
 
 ${context}`,
   prompt: question,
