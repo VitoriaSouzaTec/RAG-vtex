@@ -1,0 +1,14 @@
+# segredos
+.env
+.env.*
+
+# dependências
+node_modules/
+
+# docs clonadas (são repos de terceiros, enormes)
+dev-portal-content/
+help-center-content/
+
+# sistema/editor
+.DS_Store
+.vscode/
